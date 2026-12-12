@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
+    <title>Projects | CCCS 101 Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,8 +20,8 @@
     <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
         <li><a href="reflections.html">Reflections</a></li>
         <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -33,109 +33,133 @@
 <main id="main-content" class="container">
 <!-- ===== Lesson code ends here ===== -->
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>Project Gallery</h1>
+        <p class="subtitle">Curated artifacts from my laboratory exercises</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="computational-thinking">
+        <h2>Computational Thinking</h2>
         <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
 <article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
+    <h3>Academic Standing Flowchart & Latin Honors Eligibility Checker</h3>
+    <p class="artifact-meta"><span class="todo">Learning Task 2 (Problem Set 2)</span> | Flowchart | Skills: input and output, nested selection</p>
     <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
+        <img src="assets/images/academic-standing-flowchart.png" alt="Flowchart that starts, inputs student data, passes it through a chain of decisions on GPA and other values to set an academic standing, outputs the standing, and ends" width="381" height="580">
+        <figcaption>Flowchart of the decisions that determine a student's academic standing.</figcaption>
     </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
+    <p><strong>What I did:</strong> I drew a flowchart that takes a student’s records as input, passes them through a chain of decisions on GPA and other values, and assigns an academic standing that is displayed at the end.</p>
+    <p><strong>What I learned:</strong> Every decision needs a clear Yes and No path that reaches the same output step, or some students would never get a standing. The order of the checks also matters, because a student who passes an earlier check never reaches the later ones.</p>
 </article>
-
 <article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
+    <h3>Municipal Smart Water Tariff Billing System</h3>
+    <p class="artifact-meta"><span class="todo">Learning Task 2 (Problem Set 1)</span> | Pseudocode | Skills: tiered selection, arithmetic, input and output</p>
+    <pre><code>BEGIN
+PROMPT "Enter your water consumption in cubic meters (m3): "
+INPUT consumption_m3
+PROMPT "Is the account holder a registered senior citizen? (YES/NO): "
+INPUT is_senior
+SET base_fee &lt;- 120.00
+SET tier1_charge &lt;- 0.00
+SET tier2_charge &lt;- 0.00
+SET tier3_charge &lt;- 0.00
+SET surcharge &lt;- 35.00
+IF consumption_m3 &gt; 10 THEN
+    IF consumption_m3 &lt;= 20 THEN
+        SET tier1_charge &lt;- (consumption_m3 - 10) * 18.50
+    ELSE
+        SET tier1_charge &lt;- 10 * 18.50
+    ENDIF
+ENDIF
+IF consumption_m3 &gt; 20 THEN
+    IF consumption_m3 &lt;= 35 THEN
+        SET tier2_charge &lt;- (consumption_m3 - 20) * 24.00
+    ELSE
+        SET tier2_charge &lt;- 15 * 24.00
+    ENDIF
+ENDIF
+IF consumption_m3 &gt; 35 THEN
+SET tier3_charge &lt;- (consumption_m3 - 35) * 32.00
+SET subtotal &lt;- base_fee + tier1_charge + tier2_charge + tier3_charge
+IF is_senior == TRUE THEN
+    SET discount &lt;- subtotal * 0.05
 ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
+    SET discount &lt;- 0.00
+ENDIF
+SET total_bill &lt;- (subtotal - discount) + surcharge
+DISPLAY "----- WATER BILL SUMMARY -----"
+DISPLAY "Base Connection Fee: PHP", base_fee
+DISPLAY "Tier 1 Charge: PHP", tier1_charge
+DISPLAY "Tier 2 Charge: PHP", tier2_charge
+DISPLAY "Tier 3 Charge: PHP", tier3_charge
+DISPLAY "Subtotal: PHP", subtotal
+DISPLAY "Senior Citizen Discount: -PHP", disount
+DISPLAY "Environmental &amp; Maintenance Surcharge: PHP", surcharge
+DISPLAY "Total Amount Due: PHP", total_bill
 END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
+    <p><strong>What I did:</strong> I wrote pseudocode for a water billing system that asks for the water consumption and whether the account holder is a senior citizen. It charges each usage tier, applies a 5% senior discount, adds a fixed surcharge, and displays the bill summary.</p>
+    <p><strong>What I learned:</strong> A tier should charge only the cubic meters inside its own range, so the nested IF statements must be checked in the right order. I also learned to separate the base fee, tier charges, discount, and surcharge so each part of the bill can be explained.</p>
 </article>
-<!-- ===== Lesson code ends here ===== -->
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<!-- ===== Lesson code starts here ===== -->
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
-    </section>
-
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
+    <section class="project-group" id="systems-cli">
+        <h2>Systems and Command Line</h2>
         <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
 <article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
+    <h3>Laundry Management System</h3>
+    <p class="artifact-meta"><span class="todo">Python Program</span> | Console application | Skills: menu design, CRUD operations, saving data</p>
+    <figure>
+        <img src="assets/images/laundry-management-menu.png" alt="Terminal screen of the Laundry Management System with a menu to add, view, search, update, and delete laundry orders, generate a summary report, and save and exit" width="350" height="247">
+        <figcaption>Main menu of the Laundry Management System in the terminal.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I built a menu-driven console program that manages laundry orders. A laundry business owner can add, view, search, update, and delete orders, generate a summary report, and save before exiting.</p>
+    <p><strong>What I learned:</strong> Add, view, update, and delete operations are the core of most record-keeping programs, and giving each its own menu option makes the program easier to test. The Save and Exit option showed me that data held only in memory is lost when the program closes.</p>
 </article>
-<!-- ===== Lesson code ends here ===== -->
+<article class="card">
+    <h3>Personal Expense Tracker</h3>
+    <p class="artifact-meta"><span class="todo">Python Program</span> | Console application | Skills: menu design, searching, budget checking</p>
+    <figure>
+        <img src="assets/images/expense-tracker-menu.png" alt="Terminal menu of the Personal Expense Tracker with options to add, view, search, and summarize expenses, set or check a budget, delete an expense, and exit" width="317" height="211">
+        <figcaption>Main menu of the Personal Expense Tracker in the terminal.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I built a console program for tracking spending. Its menu lets a user add, view, search, and delete expenses, see a summary, and set or check a budget.</p>
+    <p><strong>What I learned:</strong> A budget check turns stored records into useful information, because the program can compare total spending against a limit. Searching and summarizing also showed me why every expense needs consistent fields, such as a description and an amount.</p>
+</article>
         </div>
-<!-- ===== Lesson code starts here ===== -->
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-<!-- ===== Lesson code ends here ===== -->
     </section>
 
-<!-- ===== Lesson code starts here ===== -->
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
-<!-- ===== Lesson code ends here ===== -->
+    <section class="project-group" id="networking-security">
+        <h2>Networking and Security</h2>
+        <div class="cards-grid">
+<article class="card">
+    <h3>Wi-Fi Security Checklist</h3>
+    <p class="artifact-meta"><span class="todo">Personal Activity</span> | Security checklist | Skills: network security, risk awareness</p>
+    <figure>
+        <ul>
+            <li>Use WPA2 or WPA3 encryption</li>
+            <li>Change the router’s default admin password</li>
+            <li>Set a long, unique Wi-Fi password</li>
+            <li>Put visitors and smart devices on a guest network</li>
+            <li>Keep the router’s firmware updated</li>
+        </ul>
+        <figcaption>Settings that protect a home Wi-Fi network.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I made a checklist of the settings that protect a home Wi-Fi network, based on the router in my network topology diagram.</p>
+    <p><strong>What I learned:</strong> The router is the gatekeeper between the Internet and every device, so one weak setting, such as a default password, exposes all of them. Most of these protections are simple settings that cost nothing to turn on.</p>
+</article>
+<article class="card">
+    <h3>Home Network Topology</h3>
+    <p class="artifact-meta"><span class="todo">Personal Networking</span> | Network diagram | Skills: network devices, topology</p>
+    <figure>
+        <img src="assets/images/home-network-topology.webp" alt="Network topology diagram in which the Internet connects to a router, then to a switch, which links a laptop, a phone, and a smart TV" width="1200" height="800">
+        <figcaption>Devices in a home network, from the Internet down to each device.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I made a diagram of a home network that shows how the Internet reaches a router, then a switch, and then a laptop, a phone, and a smart TV.</p>
+    <p><strong>What I learned:</strong> The router connects the home network to the Internet, while the switch shares that connection among local devices, so each device has a different job. Drawing the layout also showed me that one failed link, such as the router, would cut off every device below it.</p>
+</article>
+        </div>
+    </section>
+
 </main>
 
 <footer class="site-footer">

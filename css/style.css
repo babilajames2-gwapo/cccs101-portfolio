@@ -378,3 +378,117 @@ thead th {
         transform: none;
     }
 }
+
+/* ==========================================================================
+   MY ADDITIONS: blue and green gradient theme, About and Contact styles.
+   Everything above this line is the starter code and was not edited.
+   Rules below override earlier rules where they overlap.
+   ========================================================================== */
+:root {
+    --color-accent: #0f766e;
+    --color-accent-dark: #064e3b;
+    --gradient-main: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    --gradient-page: linear-gradient(160deg, #dbeafe 0%, #dcfce7 100%);
+}
+
+body { background: var(--gradient-page); }
+
+/* Header, navigation (primary color now comes from the token) */
+.site-header { border-bottom: 4px solid transparent; border-image: var(--gradient-main) 1; }
+.nav-links a:hover,
+.nav-links a:focus { color: var(--color-primary); }
+.nav-links a.active { color: var(--color-primary); border-bottom-color: var(--color-accent); }
+
+/* Hero banner */
+.hero-section { padding: 2.5rem 1.5rem; border-radius: var(--radius); background: var(--gradient-main); }
+.hero-section h1,
+.hero-section p { color: #ffffff; }
+.hero-section .hero-text { max-width: 40rem; margin: 0 auto; }
+
+/* Cards with a gradient border, and gradient buttons */
+.card {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+                var(--gradient-main) border-box;
+}
+.card h3 { color: var(--color-primary); }
+.btn {
+    align-self: flex-start;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    color: #ffffff;
+    background: var(--gradient-main);
+    transition: transform 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.reflection { border-left-color: var(--color-accent); }
+
+/* Footer */
+.site-footer { background: linear-gradient(90deg, var(--color-dark), var(--color-accent-dark)); color: #e2e8f0; }
+
+/* Side boxes and lists (the starter HTML uses these classes but had no rules) */
+.quick-facts {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+.quick-facts h2 { margin-bottom: 0.75rem; font-size: 1.25rem; color: var(--color-primary); }
+.quick-facts a { color: var(--color-primary); }
+.source-list,
+.fact-list,
+.skill-list,
+figure ul { padding-left: 1.25rem; }
+.source-list li + li,
+.fact-list li + li,
+.skill-list li + li,
+figure li + li { margin-top: 0.4rem; }
+.reflection ul { padding-left: 1.25rem; }
+
+/* Text I still need to write myself: delete the highlight when I replace it */
+.todo { padding: 0 0.10rem; border-radius: 4px; color: #713f12; }
+
+/* About page: Flexbox profile layout (photo beside text) */
+.profile { display: flex; gap: 2rem; align-items: center; }
+.profile-image { flex: none; width: 220px; border-radius: 50%; }
+.profile-text { flex: 1 1 0; min-width: 0; }
+.profile-details dt { margin-top: 0.75rem; font-weight: 700; color: var(--color-primary); }
+.profile-details dd { margin-left: 0; }
+
+/* Contact page: form beside the side box, readable fields */
+.contact-layout { display: flex; gap: 2rem; align-items: flex-start; }
+.contact-layout > section { flex: 2 1 0; min-width: 0; }
+.contact-layout > aside { flex: 1 1 0; min-width: 0; margin-top: 0; }
+label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
+input,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-subtle);
+    border-radius: var(--radius);
+}
+textarea { min-height: 8rem; resize: vertical; }
+input:focus,
+textarea:focus { border-color: var(--color-primary); outline: 3px solid var(--color-focus); outline-offset: 2px; }
+form .btn { margin-top: 1.25rem; }
+.form-note { margin-top: 1rem; font-size: 0.9rem; color: var(--color-muted); }
+
+/* Phone layout: stack the profile and contact layouts in one column */
+@media (max-width: 768px) {
+    .profile,
+    .contact-layout { flex-direction: column; align-items: stretch; }
+    .profile-image { margin: 0 auto; }
+    .hero-section { padding: 1.5rem 1rem; }
+    .hero-section h1 { font-size: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
+}
