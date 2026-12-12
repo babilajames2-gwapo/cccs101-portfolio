@@ -449,7 +449,7 @@ figure li + li { margin-top: 0.4rem; }
 .reflection ul { padding-left: 1.25rem; }
 
 /* Text I still need to write myself: delete the highlight when I replace it */
-.todo { padding: 0 0.10rem; border-radius: 4px; color: #713f12; }
+.todo { padding: 0 0.10arem; border-radius: 4px; color: #0f172a; }
 
 /* About page: Flexbox profile layout (photo beside text) */
 .profile { display: flex; gap: 2rem; align-items: center; }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
+    <title>Domains | James Jairus N. Babila | CCCS 101 | Web E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,113 +33,71 @@
 <main id="main-content" class="container">
 <!-- ===== Lesson code ends here ===== -->
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>Computing Beyond the Classroom</h1>
+        <p class="subtitle">Applied fields, emerging technology, and a local need</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="applied-fields">
+        <h2>Computing in Other Fields</h2>
         <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
 <article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
+    <h3>Healthcare: Digital Records and Telemedicine</h3>
+    <p class="artifact-meta">Field 1 | Health Computing</p>
+    <p><strong>What computing does:</strong> Electronic records keep a patient's history in a database that any connected clinic can open in seconds. Telemedicine apps add video calls and photo sharing so a patient can consult a doctor without traveling.</p>
+    <p><strong>Why it matters here:</strong> Many Filipinos live far from hospitals, on islands or in the mountains. Online consultations and shared records can save travel time and repeated tests, if patient data stays private under the Data Privacy Act.</p>
 </article>
-
 <article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
-END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
+    <h3>Agriculture: Sensors and Data Advice</h3>
+    <p class="artifact-meta">Field 2 | Agricultural Computing</p>
+    <p><strong>What computing does:</strong> Field sensors measure soil moisture and temperature and send readings to a phone app, which compares them with what the crop needs and suggests when to water or fertilize.</p>
+    <p><strong>Why it matters here:</strong> Typhoons, droughts, and rising costs make farming risky here. Data-based advice can cut wasted water and fertilizer and help farmers plan planting around the weather.</p>
 </article>
-<!-- ===== Lesson code ends here ===== -->
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<!-- ===== Lesson code starts here ===== -->
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
-    </section>
-
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
+    <section class="project-group" id="emerging-tech">
+        <h2>Emerging Technology: The Internet of Things</h2>
+        <p>The Internet of Things (IoT) is a network of everyday objects, such as sensors, appliances, and vehicles, that have a tiny computer and a network connection built in. Each device collects data about its surroundings and sends it over the internet to a server or an app. The software studies that data and can respond automatically, for example by switching on a water pump when the soil is dry. Because the devices are small and cheap, they can be placed almost anywhere, from farms to homes to clinics. However, every connected device is also a possible entry point for attackers if it is not secured.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="iot-table-caption">
+            <table>
+                <caption id="iot-table-caption">One benefit and one risk of the Internet of Things</caption>
+                <thead>
+                    <tr><th scope="col">Aspect</th><th scope="col">Example</th><th scope="col">What a responsible user does</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Benefit</th><td>Soil sensors report moisture to a phone, so a farmer waters only when needed and saves water and time.</td><td>Buys from trusted makers and checks that readings are accurate before relying on them.</td></tr>
+                    <tr><th scope="row">Risk</th><td>Cheap devices often ship with default passwords, so attackers can take over cameras or sensors.</td><td>Changes default passwords, installs updates, and keeps IoT devices on a guest network.</td></tr>
+                </tbody>
+            </table>
         </div>
-<!-- ===== Lesson code starts here ===== -->
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-<!-- ===== Lesson code ends here ===== -->
     </section>
 
-<!-- ===== Lesson code starts here ===== -->
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
-<!-- ===== Lesson code ends here ===== -->
+    <section class="project-group" id="local-needs">
+        <h2>A Local Technology Need</h2>
+        <article class="reflection">
+            <h3>The need</h3>
+            <p>In my barangay, residents must go to the barangay hall in person to request a certificate, such as a certificate of residency or indigency. They often wait in line for hours, and some have to come back another day if the document is not ready.</p>
+            <h3>Who is affected</h3>
+            <p>Workers and students who lose a day of work or class, senior citizens and persons with disabilities who find the trip and the wait hard, and the barangay staff who handle every request by hand.</p>
+            <h3>A computing solution</h3>
+            <p>A simple web form where a resident chooses the certificate and enters the needed details. Staff see the requests in a list, check and approve them, and send an SMS when the certificate is ready. The resident then visits the hall only once, to pick it up.</p>
+            <h3>A risk to manage</h3>
+            <p>The form collects personal data, so a leak or misuse could harm residents. To reduce this risk, the form should ask only for what the certificate needs, let only barangay staff see the requests, and follow the Data Privacy Act of 2012. Residents without a phone or internet should still be able to request in person.</p>
+        </article>
+    </section>
+
+    <aside class="quick-facts">
+        <h2>Sources</h2>
+        <ul class="source-list">
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12880784/" target="_blank" rel="noopener noreferrer">Telemedicine and digital health: The future for pharmaceutical companies and health care</a>, Khan, Badole, and Shaikh, Indian Journal of Pharmacology, January 2026</li>
+            <li><a href="https://www.microbank.com/en/blog/p/sensors-agriculture.html" target="_blank" rel="noopener noreferrer">Sensors in agriculture</a>, MicroBank blog</li>
+            <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
+        </ul>
+    </aside>
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+    <p>&copy; 2026 | James Jairus N. Babila | Camarines Sur Polytechnic Colleges | CCCS 101</p>
     <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
 </footer>
 </body>
