@@ -11,7 +11,7 @@
             var saved = null;
             try { saved = localStorage.getItem("theme"); } catch (error) {}
             if (saved !== "dark" && saved !== "light") {
-                saved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                saved = "dark";
             }
             root.setAttribute("data-theme", saved);
             document.addEventListener("DOMContentLoaded", function () {
@@ -31,7 +31,7 @@
         })();
     </script>
 </head>
-<body>
+<body class="page-about">
 <!-- ===== Lesson code starts here ===== -->
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- ===== Lesson code ends here ===== -->
@@ -66,7 +66,9 @@
     <section class="project-group" id="profile">
         <h2>My Profile</h2>
         <div class="profile">
-            <img class="profile-image" src="assets/images/profile-avatar.png" alt="Photo of James Jairus N. Babila" width="400" height="400">
+            <div class="profile-avatar">
+                <img class="profile-image" src="assets/images/profile-avatar.png" alt="Photo of James Jairus N. Babila" width="400" height="400">
+            </div>
             <div class="profile-text">
                 <p><span class="todo">I am a first-year computer science student who is eager to learn more about technology and programming. I chose computing because I enjoy exploring how technology works and how it can make everyday tasks easier. In the future, I hope to build useful websites, applications, and systems that can solve real-world problems and help others.</span></p>
                 <dl class="profile-details">

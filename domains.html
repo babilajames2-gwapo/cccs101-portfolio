@@ -11,7 +11,7 @@
             var saved = null;
             try { saved = localStorage.getItem("theme"); } catch (error) {}
             if (saved !== "dark" && saved !== "light") {
-                saved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                saved = "dark";
             }
             root.setAttribute("data-theme", saved);
             document.addEventListener("DOMContentLoaded", function () {
@@ -31,7 +31,7 @@
         })();
     </script>
 </head>
-<body>
+<body class="page-domains">
 <!-- ===== Lesson code starts here ===== -->
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- ===== Lesson code ends here ===== -->
