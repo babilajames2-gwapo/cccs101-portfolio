@@ -389,71 +389,98 @@ html { background: var(--bg); }
 
 /* ==== Page styles: each page has its own background and layout ==== */
 
-/* Home: blue glow top right, arc bottom left, centered headings, three columns */
+/* Centered headings on the inner pages (Projects keeps its section headings on the left) */
+:is(.page-about, .page-projects, .page-domains, .page-reflections, .page-contact) .hero-section { margin-inline: auto; text-align: center; }
+:is(.page-about, .page-domains, .page-reflections, .page-contact) :is(.project-group > h2, .quick-facts h2) { text-align: center; }
+:is(.page-about, .page-domains, .page-reflections, .page-contact) .project-group > h2::after {
+    content: ""; display: block; width: 3.5rem; height: 4px; margin: 0.6rem auto 0; border-radius: 4px;
+    background: linear-gradient(90deg, rgb(var(--blue)), var(--accent));
+}
+
+/* Home: blue glow top right, arc bottom left, headline beside a name and word badge */
 .page-home { --page-bg: radial-gradient(ellipse 60% 45% at 88% 10%, rgba(var(--blue), 0.24), transparent 70%); }
 .page-home .project-group > h2 { text-align: center; }
-@media (min-width: 901px) { .page-home .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.page-home .hero-section { max-width: none; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 3rem; align-items: center; }
+.page-home .hero-section > * { grid-column: 1; }
+.page-home .hero-section > .hero-badges { grid-column: 2; grid-row: 1 / span 4; }
+.page-home .hero-section:has(.hero-text) h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+.hero-badges { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; justify-self: center; padding: 1rem; }
+.badge {
+    display: inline-flex; align-items: center; gap: 0.9rem; margin: 0;
+    padding: 0.6rem 1.6rem 0.6rem 0.6rem;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface); color: var(--heading);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    font-size: 1.15rem; font-weight: 700;
+    box-shadow: 0 0 40px -14px var(--accent);
+    transition: box-shadow 0.3s ease, border-color 0.25s ease;
+}
+.badge:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); }
+.badge-dot { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.badge-word {
+    margin-left: 3rem; padding: 0.75rem 2.2rem; font-size: 2rem; border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(44, 240, 90, 0.25), rgba(var(--blue), 0.2)), var(--surface);
+}
 
-/* About: teal and green glow, arc bottom right, profile banner and two columns */
+/* About: teal and green glow, arc bottom right, quote, profile banner, two columns */
 .page-about {
     --page-bg: radial-gradient(circle 520px at 14% 28%, rgba(44, 240, 90, 0.22), transparent 70%),
                linear-gradient(200deg, rgba(var(--teal), 0.2), transparent 45%);
     --arc-left: auto; --arc-right: -480px; --arc-bottom: -620px;
 }
 .page-about .container { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; align-content: start; }
-.page-about .hero-section, .page-about #profile { grid-column: 1 / -1; }
+.page-about .hero-section, .page-about #profile, .page-about .quote { grid-column: 1 / -1; }
+.page-about .quote {
+    width: 100%; max-width: 46rem; margin: 0 auto 3rem; padding: 1.75rem 2rem; text-align: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    transition: box-shadow 0.3s ease, border-color 0.25s ease;
+}
+.page-about .quote:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); }
+.page-about .quote blockquote p { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 800; line-height: 1.3; color: var(--heading); }
+.page-about .quote blockquote p::before { content: "\201C"; display: block; font-size: 3rem; line-height: 0.8; color: var(--accent); }
+.page-about .quote figcaption { margin-top: 0.9rem; font-size: 0.95rem; font-weight: 600; color: var(--accent); }
 .page-about .profile { background-image: linear-gradient(135deg, rgba(44, 240, 90, 0.14), rgba(var(--blue), 0.12)); }
 .page-about .quick-facts { margin-top: 0; align-self: start; }
-.page-about .skill-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.page-about .skill-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
 .page-about .skill-list li { margin: 0; padding: 0.55rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; transition: box-shadow 0.25s ease, border-color 0.2s ease; }
 .page-about .skill-list li:hover { border-color: var(--accent); box-shadow: 0 10px 26px -8px var(--accent); }
 
-/* Projects: blueprint grid, heading on the left, two columns of cards on the right */
+/* Projects: blueprint grid; section headings sit on the left above two columns of cards */
 .page-projects {
     --page-bg: linear-gradient(135deg, rgba(var(--blue), 0.22), transparent 40%, rgba(44, 240, 90, 0.16)),
                repeating-linear-gradient(0deg, rgba(128, 150, 170, 0.09) 0 1px, transparent 1px 48px),
                repeating-linear-gradient(90deg, rgba(128, 150, 170, 0.09) 0 1px, transparent 1px 48px);
     --arc-left: auto; --arc-right: -500px; --arc-bottom: auto; --arc-top: -560px;
 }
-@media (min-width: 901px) {
-    .page-projects .project-group { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2rem; align-items: start; }
-    .page-projects .project-group > h2 { position: sticky; top: 6rem; margin: 0; }
-    .page-projects .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (min-width: 901px) { .page-projects .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Domains: emerald glow rising from the bottom, centered title, two-column story */
+/* Domains: signal rings from the top right over a teal-to-green diagonal (IoT feel) */
 .page-domains {
-    --page-bg: linear-gradient(0deg, rgba(44, 240, 90, 0.22), transparent 38%),
-               radial-gradient(ellipse 70% 40% at 50% 0%, rgba(var(--teal), 0.26), transparent 70%);
-    --arc-left: -300px; --arc-bottom: -660px;
+    --page-bg: repeating-radial-gradient(circle at 88% 0%, rgba(44, 240, 90, 0.11) 0 2px, transparent 2px 64px),
+               linear-gradient(125deg, rgba(var(--teal), 0.3) 0%, transparent 38%),
+               linear-gradient(305deg, rgba(44, 240, 90, 0.26) 0%, transparent 40%);
+    --arc-left: -560px; --arc-top: 32%; --arc-bottom: auto;
 }
-.page-domains .hero-section { margin-inline: auto; text-align: center; }
-.page-domains .project-group > h2 { padding-left: 1rem; border-left: 5px solid var(--accent); }
 .page-domains .reflection { columns: 2 22rem; column-gap: 2.5rem; }
 .page-domains .reflection h3 { break-after: avoid; }
 .page-domains .reflection p { break-inside: avoid; }
 
-/* Reflections: calm single column, glow behind the top and lower right */
+/* Reflections: blue aurora on top, green glow rising from below, soft dot texture */
 .page-reflections {
-    --page-bg: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(44, 240, 90, 0.2), transparent 70%),
-               radial-gradient(circle 520px at 92% 78%, rgba(var(--blue), 0.22), transparent 70%);
-    --arc-left: 30%; --arc-bottom: -840px;
+    --page-bg: radial-gradient(rgba(128, 150, 170, 0.16) 1px, transparent 1px) 0 0 / 28px 28px,
+               linear-gradient(180deg, rgba(var(--blue), 0.26), transparent 32%),
+               radial-gradient(ellipse 90% 30% at 50% 100%, rgba(44, 240, 90, 0.3), transparent 70%),
+               radial-gradient(circle 380px at 8% 55%, rgba(var(--teal), 0.2), transparent 70%);
+    --arc-left: auto; --arc-right: -720px; --arc-top: 38%; --arc-bottom: auto;
 }
-.page-reflections .container { max-width: 58rem; }
-.page-reflections .hero-section { margin-inline: auto; text-align: center; }
-.page-reflections .reflection { padding: 2.25rem; border-left-width: 1px; border-top: 4px solid var(--accent); }
-.page-reflections .fact-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
-.page-reflections .fact-list li { margin: 0; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: box-shadow 0.25s ease, border-color 0.2s ease; }
-.page-reflections .fact-list li:hover { border-color: var(--accent); box-shadow: 0 10px 26px -10px var(--accent); }
 
-/* Contact: glow bottom right and top left, centered title, form beside the links */
+/* Contact: spotlight fan from the top center, glow at the bottom */
 .page-contact {
-    --page-bg: radial-gradient(circle 520px at 8% 18%, rgba(var(--blue), 0.24), transparent 70%),
-               radial-gradient(circle 560px at 85% 70%, rgba(44, 240, 90, 0.2), transparent 70%);
-    --arc-left: auto; --arc-right: -480px; --arc-bottom: -560px;
+    --page-bg: conic-gradient(from 200deg at 50% -8%, rgba(var(--blue), 0.3), transparent 22%, rgba(44, 240, 90, 0.26) 50%, transparent 72%),
+               radial-gradient(ellipse 80% 28% at 50% 100%, rgba(44, 240, 90, 0.22), transparent 70%);
+    --arc-left: calc(50% - 450px); --arc-bottom: -720px;
 }
-.page-contact .hero-section { margin-inline: auto; text-align: center; }
-.page-contact .contact-layout { max-width: 64rem; margin: 0 auto; }
 
 /* ---- Tablet and phone ---- */
 @media (max-width: 900px) {
@@ -472,4 +499,10 @@ html { background: var(--bg); }
 }
 @media (prefers-reduced-motion: reduce) {
     .card, .reflection, .btn, .nav-links a, .social-links a, .theme-button, .icon-wrap, li { transition: none; }
+}
+
+@media (max-width: 900px) {
+    .page-home .hero-section { display: block; }
+    .hero-badges { margin-top: 2rem; padding: 0; justify-self: start; }
+    .badge-word { margin-left: 0; font-size: 1.6rem; }
 }
