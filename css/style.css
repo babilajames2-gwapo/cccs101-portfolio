@@ -492,3 +492,115 @@ form .btn { margin-top: 1.25rem; }
     .btn { transition: none; }
     .btn:hover { transform: none; }
 }
+
+/* ==========================================================================
+   LIGHT / DARK THEME (added at the end; nothing above this line was changed)
+
+   How it works:
+   1. The :root rule below holds the light colors (the page default).
+   2. :root[data-theme="dark"] holds the dark colors. It only applies when
+      the <html> tag has data-theme="dark".
+   3. A small script in each page's <head> sets data-theme when the page
+      loads (the saved choice, or the device setting the first time) and
+      changes it when the "Dark mode" button is pressed. It saves the choice
+      in the browser (localStorage), so every page opens in the same theme.
+   ========================================================================== */
+
+/* Light theme tokens (these match the colors the starter rules already used) */
+:root {
+    --color-header: #ffffff;
+    --color-heading: #0f172a;
+    --color-caption: #0f172a;
+    --color-todo: #0f172a;
+    --color-skip: #1e3a8a;
+    --ring-pre: transparent;
+    --filter-img: none;
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    --gradient-border: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+}
+
+/* Dark theme tokens: the same names with deeper blue and green values */
+:root[data-theme="dark"] {
+    --color-primary: #93c5fd;
+    --color-accent: #34d399;
+    --color-accent-dark: #064e3b;
+    --color-dark: #0b1220;
+    --color-text: #e2e8f0;
+    --color-muted: #cbd5e1;
+    --color-subtle: #94a3b8;
+    --color-border: #334155;
+    --color-surface: #12233f;
+    --color-page: #0b1220;
+    --color-tint: #16315c;
+    --color-focus: #93c5fd;
+    --color-header: #0b1426;
+    --color-heading: #f1f5f9;
+    --color-caption: #e2e8f0;
+    --color-todo: #e2e8f0;
+    --color-skip: #1d4ed8;
+    --ring-pre: #334155;
+    --filter-img: brightness(0.92);
+    --shadow-hover: 0 12px 28px -10px rgba(52, 211, 153, 0.35);
+    --gradient-main: linear-gradient(135deg, #1d4ed8, #047857);
+    --gradient-border: linear-gradient(135deg, #60a5fa, #34d399);
+    --gradient-page: linear-gradient(160deg, #0a1730 0%, #052a2a 100%);
+}
+
+/* Rules that read the tokens (starter rules used fixed colors here) */
+body { color: var(--color-text); }
+.site-header { background-color: var(--color-header); border-image: var(--gradient-border) 1; }
+.nav-links a { color: var(--color-muted); }
+.project-group > h2,
+.section-title { color: var(--color-heading); }
+.card {
+    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+                var(--gradient-border) border-box;
+}
+.card p { color: var(--color-muted); }
+.card:hover { box-shadow: var(--shadow-hover); }
+caption { color: var(--color-caption); }
+.todo { color: var(--color-todo); }
+.skip-link { background-color: var(--color-skip); }
+pre { box-shadow: 0 0 0 1px var(--ring-pre); }
+figure img { filter: var(--filter-img); }
+
+/* The "Dark mode" button in the header */
+.logo { margin-right: auto; }
+.theme-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 8.5rem;
+    gap: 0.5rem;
+    margin-left: 1.5rem;
+    padding: 0.45rem 1rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.theme-button:hover { background-color: var(--color-tint); }
+.theme-button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+/* Icon: a half-filled circle that turns over when dark mode is on */
+.theme-icon {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--color-primary) 50%, transparent 50%);
+    transition: transform 0.3s ease;
+}
+:root[data-theme="dark"] .theme-icon { transform: rotate(180deg); }
+
+@media (max-width: 768px) {
+    .theme-button { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-icon { transition: none; }
+}

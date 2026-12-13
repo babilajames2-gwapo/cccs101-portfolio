@@ -5,6 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | James Jairus N. Babila | CCCS 101 | Web E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (error) {}
+            if (saved !== "dark" && saved !== "light") {
+                saved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            root.setAttribute("data-theme", saved);
+            document.addEventListener("DOMContentLoaded", function () {
+                var button = document.getElementById("theme-button");
+                var label = button.querySelector(".theme-text");
+                function showState() {
+                    label.textContent = root.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+                }
+                button.addEventListener("click", function () {
+                    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    root.setAttribute("data-theme", next);
+                    try { localStorage.setItem("theme", next); } catch (error) {}
+                    showState();
+                });
+                showState();
+            });
+        })();
+    </script>
 </head>
 <body>
 <!-- ===== Lesson code starts here ===== -->
@@ -27,6 +52,7 @@
     </ul>
 </nav>
 <!-- ===== Lesson code ends here ===== -->
+    <button type="button" class="theme-button" id="theme-button"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Dark</span></button>
 </header>
 
 <!-- ===== Lesson code starts here ===== -->
@@ -40,7 +66,7 @@
     <section class="project-group" id="profile">
         <h2>My Profile</h2>
         <div class="profile">
-            <img class="profile-image" src="assets/images/profile-avatar.png" alt="Photo of James Jairus N. Babila width="400" height="400">
+            <img class="profile-image" src="assets/images/profile-avatar.png" alt="Photo of James Jairus N. Babila" width="400" height="400">
             <div class="profile-text">
                 <p><span class="todo">I am a first-year computer science student who is eager to learn more about technology and programming. I chose computing because I enjoy exploring how technology works and how it can make everyday tasks easier. In the future, I hope to build useful websites, applications, and systems that can solve real-world problems and help others.</span></p>
                 <dl class="profile-details">

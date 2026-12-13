@@ -5,6 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Domains | James Jairus N. Babila | CCCS 101 | Web E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (error) {}
+            if (saved !== "dark" && saved !== "light") {
+                saved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            root.setAttribute("data-theme", saved);
+            document.addEventListener("DOMContentLoaded", function () {
+                var button = document.getElementById("theme-button");
+                var label = button.querySelector(".theme-text");
+                function showState() {
+                    label.textContent = root.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+                }
+                button.addEventListener("click", function () {
+                    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    root.setAttribute("data-theme", next);
+                    try { localStorage.setItem("theme", next); } catch (error) {}
+                    showState();
+                });
+                showState();
+            });
+        })();
+    </script>
 </head>
 <body>
 <!-- ===== Lesson code starts here ===== -->
@@ -27,6 +52,7 @@
     </ul>
 </nav>
 <!-- ===== Lesson code ends here ===== -->
+    <button type="button" class="theme-button" id="theme-button"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Dark</span></button>
 </header>
 
 <!-- ===== Lesson code starts here ===== -->
