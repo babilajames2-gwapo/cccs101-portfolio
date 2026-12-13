@@ -521,3 +521,8 @@ html { background: var(--bg); }
 .hero-points { list-style: none; display: grid; gap: 0.8rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 .hero-points li { position: relative; padding-left: 1.6rem; color: var(--text); }
 .hero-points li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+
+/* ---- Contact form status message ---- */
+.form-status { margin-top: 1rem; font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+.form-status:empty { display: none; }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
