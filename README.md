@@ -4,6 +4,7 @@
 **Section :** BSCS-1B  
 **GitHub repository :** https://github.com/babilajames2-gwapo/cccs101-portfolio  
 **Live site :** https://babilajames2-gwapo.github.io/cccs101-portfolio/
+**Youtube video:** https://youtu.be/HbhhUR6YypY
 
 ## Pages
 - index.html: Home page with featured learning areas
